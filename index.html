@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pride Beyond The Screen - Cyberbullying Awareness for the LGBTQIA+ Community</title>
+    <!-- Tailwind CSS for responsive layout & styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton (Display Headers) & Poppins (Clean Body Text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Typography & Brand Gradients */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #ffffff;
+        }
+
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.04em;
+        }
+
+        /* Pastel Rainbow Background matching the mockup */
+        .rainbow-pastel-bg {
+            background: linear-gradient(125deg, 
+                #ffcfcf 0%, 
+                #fff4c2 24%, 
+                #d4f8d4 48%, 
+                #d6ecff 74%, 
+                #f2d6ff 100%);
+        }
+
+        /* Rainbow Gradient Text for PRIDE */
+        .rainbow-text {
+            background: linear-gradient(90deg, #e40303 0%, #ff8c00 20%, #ffd500 40%, #009e30 60%, #1d4ed8 80%, #7e22ce 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-pride-gradient {
+            background: linear-gradient(to bottom, #e40303 15%, #ff8c00 32%, #ffed00 48%, #008026 65%, #24408e 82%, #732982 98%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Organic Wavy Feature Card Shapes from Mockup */
+        .wavy-card {
+            border-radius: 44px 68px 44px 68px / 34px 52px 34px 52px;
+            box-shadow: 0 12px 28px rgba(11, 20, 55, 0.14);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+
+        .wavy-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 36px rgba(11, 20, 55, 0.2);
+        }
+
+        /* Active Nav Link Underline/Highlight */
+        .nav-link-active {
+            color: #732982 !important;
+            border-bottom: 3px solid #732982;
+        }
+
+        /* Idle Aligned Flag Positioning matching the mockup */
+        .flag-idle-left {
+            transform: rotate(22deg);
+            transform-origin: center center;
+        }
+        .flag-idle-right {
+            transform: scaleX(-1) rotate(22deg);
+            transform-origin: center center;
+        }
+
+        /* Smooth Page Transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease-out;
+        }
+        .page-section.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-900">
+
+    <!-- =====================================================================
+         TOP NAVIGATION BAR (Exact Layout from Image: Logo Left, 4 Links Right)
+    ====================================================================== -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-10 py-3 flex flex-wrap items-center justify-between gap-4">
+            
+            <!-- Left Logo: PRIDE BEYOND THE SCREEN -->
+            <button onclick="navigateTo('home')" class="flex flex-col items-center leading-none cursor-pointer focus:outline-none group">
+                <span class="text-2xl sm:text-3xl font-extrabold tracking-widest logo-pride-gradient group-hover:scale-105 transition-transform">PRIDE</span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="w-4 h-[1.5px] bg-slate-800"></span>
+                    <span class="text-[11px] font-extrabold tracking-[0.2em] text-[#0b1437]">BEYOND</span>
+                    <span class="w-4 h-[1.5px] bg-slate-800"></span>
+                </div>
+                <span class="text-[7px] font-semibold tracking-[0.32em] text-slate-600 mt-0.5">THE SCREEN</span>
+            </button>
+
+            <!-- Right Navigation Links (HOME, GET HELP, REPORT CYBERBULLYING, FEEDBACK) -->
+            <nav class="flex flex-wrap items-center gap-5 sm:gap-8">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn font-anton text-lg sm:text-xl text-slate-900 hover:text-purple-700 transition pb-0.5 nav-link-active">
+                    HOME
+                </button>
+                <button onclick="navigateTo('get-help')" id="nav-get-help" class="nav-btn font-anton text-lg sm:text-xl text-slate-900 hover:text-purple-700 transition pb-0.5">
+                    GET HELP
+                </button>
+                <button onclick="navigateTo('how-to-report')" id="nav-how-to-report" class="nav-btn font-anton text-lg sm:text-xl text-slate-900 hover:text-purple-700 transition pb-0.5">
+                    REPORT CYBERBULLYING
+                </button>
+                <button onclick="navigateTo('feedback')" id="nav-feedback" class="nav-btn font-anton text-lg sm:text-xl text-slate-900 hover:text-purple-700 transition pb-0.5">
+                    FEEDBACK
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA (All 7 Functional Pages)
+    ====================================================================== -->
+    <main class="flex-1 flex flex-col">
+
+        <!-- *****************************************************************
+             PAGE 1: HOME PAGE (Exact Visual Layout of Image)
+        ****************************************************************** -->
+        <section id="page-home" class="page-section active flex-1 rainbow-pastel-bg relative overflow-hidden justify-between py-12 sm:py-16 px-4 sm:px-8">
+            
+            <!-- Left Decorative Idle Pride Flag SVG -->
+            <div class="hidden lg:block absolute top-6 left-10 w-56 h-56 pointer-events-none flag-idle-left">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+                    <!-- Flagpole -->
+                    <rect x="24" y="15" width="6" height="175" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                    <circle cx="27" cy="13" r="6" fill="#94a3b8"/>
+                    <!-- Waving-style 6-Stripe Pride Flag -->
+                    <g transform="translate(30, 22)">
+                        <path d="M0,0 Q40,-10 80,5 T150,0 L150,16 Q110,21 80,21 T0,16 Z" fill="#e40303"/>
+                        <path d="M0,16 Q40,6 80,21 T150,16 L150,32 Q110,37 80,37 T0,32 Z" fill="#ff8c00"/>
+                        <path d="M0,32 Q40,22 80,37 T150,32 L150,48 Q110,53 80,53 T0,48 Z" fill="#ffed00"/>
+                        <path d="M0,48 Q40,38 80,53 T150,48 L150,64 Q110,69 80,69 T0,64 Z" fill="#008026"/>
+                        <path d="M0,64 Q40,54 80,69 T150,64 L150,80 Q110,85 80,85 T0,80 Z" fill="#24408e"/>
+                        <path d="M0,80 Q40,70 80,85 T150,80 L150,96 Q110,101 80,101 T0,96 Z" fill="#732982"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Right Decorative Idle Pride Flag SVG -->
+            <div class="hidden lg:block absolute top-6 right-10 w-56 h-56 pointer-events-none flag-idle-right">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+                    <rect x="24" y="15" width="6" height="175" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                    <circle cx="27" cy="13" r="6" fill="#94a3b8"/>
+                    <g transform="translate(30, 22)">
+                        <path d="M0,0 Q40,-10 80,5 T150,0 L150,16 Q110,21 80,21 T0,16 Z" fill="#e40303"/>
+                        <path d="M0,16 Q40,6 80,21 T150,16 L150,32 Q110,37 80,37 T0,32 Z" fill="#ff8c00"/>
+                        <path d="M0,32 Q40,22 80,37 T150,32 L150,48 Q110,53 80,53 T0,48 Z" fill="#ffed00"/>
+                        <path d="M0,48 Q40,38 80,53 T150,48 L150,64 Q110,69 80,69 T0,64 Z" fill="#008026"/>
+                        <path d="M0,64 Q40,54 80,69 T150,64 L150,80 Q110,85 80,85 T0,80 Z" fill="#24408e"/>
+                        <path d="M0,80 Q40,70 80,85 T150,80 L150,96 Q110,101 80,101 T0,96 Z" fill="#732982"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Center Hero Title Area (Exact Text from Image) -->
+            <div class="max-w-4xl mx-auto text-center relative z-10 mt-2 sm:mt-4">
+                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-wide leading-none rainbow-text">
+                    PRIDE BEYOND
+                </h1>
+                <h2 class="text-4xl sm:text-6xl font-extrabold tracking-wide text-[#0b1437] leading-tight mt-1">
+                    THE SCREEN:
+                </h2>
+                <div class="inline-block bg-[#0b1437] text-white font-semibold text-base sm:text-xl px-8 py-2.5 rounded-full mt-3 shadow-md">
+                    Cyberbullying Awareness for the LGBTQ+ Community
+                </div>
+            </div>
+
+            <!-- Three Wavy Interactive Feature Cards -->
+            <div id="home-cards" class="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-3 gap-7 mt-12 sm:mt-16 relative z-10">
+                
+                <!-- Card 1: Cyberbullying Awareness: Fact or Bluff Quiz -->
+                <div onclick="navigateTo('quiz')" class="wavy-card bg-white p-7 sm:p-8 cursor-pointer flex flex-col justify-between group">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-anton text-2xl sm:text-[26px] text-slate-900 leading-tight group-hover:text-purple-700 transition">
+                            Cyberbullying Awareness:<br>Fact or Bluff Quiz
+                        </h3>
+                        <!-- Custom Rainbow Lightbulb SVG Icon -->
+                        <svg viewBox="0 0 100 100" class="w-20 h-20 flex-shrink-0">
+                            <line x1="50" y1="5" x2="50" y2="14" stroke="#e40303" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="22" y1="15" x2="28" y2="22" stroke="#ff8c00" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="78" y1="15" x2="72" y2="22" stroke="#732982" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="10" y1="42" x2="19" y2="42" stroke="#ffed00" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="81" y1="42" x2="90" y2="42" stroke="#24408e" stroke-width="3.5" stroke-linecap="round"/>
+                            <defs>
+                                <clipPath id="bulbClip">
+                                    <path d="M50,20 C33,20 22,32 22,47 C22,58 29,65 34,72 L66,72 C71,65 78,58 78,47 C78,32 67,20 50,20 Z"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#bulbClip)">
+                                <rect x="20" y="20" width="60" height="9" fill="#e40303"/>
+                                <rect x="20" y="29" width="60" height="9" fill="#ff8c00"/>
+                                <rect x="20" y="38" width="60" height="9" fill="#ffed00"/>
+                                <rect x="20" y="47" width="60" height="9" fill="#008026"/>
+                                <rect x="20" y="56" width="60" height="8" fill="#24408e"/>
+                                <rect x="20" y="64" width="60" height="9" fill="#732982"/>
+                            </g>
+                            <path d="M50,20 C33,20 22,32 22,47 C22,58 29,65 34,72 L66,72 C71,65 78,58 78,47 C78,32 67,20 50,20 Z" fill="none" stroke="#1e293b" stroke-width="3"/>
+                            <path d="M50,55 C45,50 40,45 44,41 C47,39 50,42 50,42 C50,42 53,39 56,41 C60,45 55,50 50,55 Z" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                            <rect x="37" y="73" width="26" height="6" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
+                            <rect x="39" y="80" width="22" height="6" rx="2" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
+                            <path d="M43,87 L57,87 L54,92 L46,92 Z" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+                        Test your knowledge and learn how to recognize and prevent cyberbullying.
+                    </p>
+                </div>
+
+                <!-- Card 2: Pride Flags -->
+                <div onclick="navigateTo('pride-flags')" class="wavy-card bg-white p-7 sm:p-8 cursor-pointer flex flex-col justify-between group">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-anton text-2xl sm:text-[26px] text-slate-900 leading-tight group-hover:text-blue-700 transition">
+                            Pride Flags
+                        </h3>
+                        <!-- Custom Cluster of Pride Flags SVG Icon -->
+                        <svg viewBox="0 0 110 100" class="w-20 h-20 flex-shrink-0">
+                            <g transform="translate(36, 10) rotate(5)">
+                                <line x1="0" y1="0" x2="0" y2="42" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="2" y="2" width="38" height="4" fill="#e40303"/>
+                                <rect x="2" y="6" width="38" height="4" fill="#ff8c00"/>
+                                <rect x="2" y="10" width="38" height="4" fill="#ffed00"/>
+                                <rect x="2" y="14" width="38" height="4" fill="#008026"/>
+                                <rect x="2" y="18" width="38" height="4" fill="#24408e"/>
+                                <rect x="2" y="22" width="38" height="4" fill="#732982"/>
+                                <rect x="2" y="2" width="38" height="24" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            </g>
+                            <g transform="translate(12, 34) rotate(-8)">
+                                <line x1="0" y1="0" x2="0" y2="42" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="2" y="2" width="38" height="4" fill="#e40303"/>
+                                <rect x="2" y="6" width="38" height="4" fill="#ff8c00"/>
+                                <rect x="2" y="10" width="38" height="4" fill="#ffed00"/>
+                                <rect x="2" y="14" width="38" height="4" fill="#008026"/>
+                                <rect x="2" y="18" width="38" height="4" fill="#24408e"/>
+                                <rect x="2" y="22" width="38" height="4" fill="#732982"/>
+                                <polygon points="2,2 16,14 2,26" fill="#5bcefa"/>
+                                <polygon points="2,6 11,14 2,22" fill="#f5a9b8"/>
+                                <rect x="2" y="2" width="38" height="24" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            </g>
+                            <g transform="translate(58, 36) rotate(8)">
+                                <line x1="0" y1="0" x2="0" y2="42" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="2" y="2" width="38" height="4.8" fill="#5bcefa"/>
+                                <rect x="2" y="6.8" width="38" height="4.8" fill="#f5a9b8"/>
+                                <rect x="2" y="11.6" width="38" height="4.8" fill="#ffffff"/>
+                                <rect x="2" y="16.4" width="38" height="4.8" fill="#f5a9b8"/>
+                                <rect x="2" y="21.2" width="38" height="4.8" fill="#5bcefa"/>
+                                <rect x="2" y="2" width="38" height="24" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            </g>
+                            <g transform="translate(36, 58)">
+                                <line x1="0" y1="0" x2="0" y2="36" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="2" y="2" width="38" height="5.5" fill="#fcf434"/>
+                                <rect x="2" y="7.5" width="38" height="5.5" fill="#ffffff"/>
+                                <rect x="2" y="13" width="38" height="5.5" fill="#9c59d1"/>
+                                <rect x="2" y="18.5" width="38" height="5.5" fill="#2c2c2c"/>
+                                <rect x="2" y="2" width="38" height="22" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+                        Explore different LGBTQIA+ flags and discover their meanings and identities.
+                    </p>
+                </div>
+
+                <!-- Card 3: Safe Space Wall -->
+                <div onclick="navigateTo('safe-space')" class="wavy-card bg-white p-7 sm:p-8 cursor-pointer flex flex-col justify-between group">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-anton text-2xl sm:text-[26px] text-slate-900 leading-tight group-hover:text-emerald-700 transition">
+                            Safe Space Wall
+                        </h3>
+                        <!-- Custom Hands Holding Rainbow House SVG Icon -->
+                        <svg viewBox="0 0 110 100" class="w-20 h-20 flex-shrink-0">
+                            <line x1="55" y1="6" x2="55" y2="13" stroke="#ff8c00" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="30" y1="14" x2="35" y2="20" stroke="#e40303" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="80" y1="14" x2="75" y2="20" stroke="#732982" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M22,46 L55,20 L88,46" fill="none" stroke="#e40303" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M26,50 L55,27 L84,50" fill="none" stroke="#ffed00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30,54 L55,34 L80,54" fill="none" stroke="#008026" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="33" y="48" width="44" height="28" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                            <path d="M55,70 C45,62 40,56 45,51 C49,48 55,53 55,53 C55,53 61,48 65,51 C70,56 65,62 55,70 Z" fill="url(#heartGrad)" stroke="#1e293b" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#e40303"/>
+                                    <stop offset="33%" stop-color="#ffed00"/>
+                                    <stop offset="66%" stop-color="#008026"/>
+                                    <stop offset="100%" stop-color="#732982"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M18,56 C14,68 22,84 48,88 L48,80 C32,77 25,68 26,58 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M92,56 C96,68 88,84 62,88 L62,80 C78,77 85,68 84,58 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+                        Share your thoughts and experiences in a safe and judgment-free space.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PAGE 2: CYBERBULLYING AWARENESS: FACT OR BLUFF QUIZ (Wireframe 2)
+        ****************************************************************** -->
+        <section id="page-quiz" class="page-section flex-1 rainbow-pastel-bg py-8 px-4 sm:px-8">
+            <div class="max-w-5xl mx-auto">
+                <!-- Title Banner -->
+                <div class="bg-white/95 rounded-2xl p-5 shadow-md text-center mb-6 border-2 border-slate-900">
+                    <h2 class="font-anton text-3xl sm:text-4xl text-[#0b1437]">CYBERBULLYING AWARENESS: FACT OR BLUFF QUIZ</h2>
+                    <p class="text-sm text-slate-600 mt-1">Learn how to recognize, prevent, and respond to online discrimination against LGBTQIA+ individuals.</p>
+                </div>
+
+                <!-- Instruction Bar (Matches Wireframe 2) -->
+                <div class="bg-white rounded-2xl p-4 sm:px-6 shadow-sm border-2 border-slate-900 flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="font-anton text-xl text-slate-900 tracking-wide">INSTRUCTION:</span>
+                        <span class="text-sm sm:text-base text-slate-700 ml-2">Read each statement carefully and choose whether it is a <strong>FACT</strong> or a <strong>BLUFF</strong>.</span>
+                    </div>
+                    <div class="bg-[#0b1437] text-white font-anton px-4 py-1.5 rounded-xl text-sm tracking-wider">
+                        10 QUESTIONS | 1 POINT EACH
+                    </div>
+                </div>
+
+                <!-- Main Quiz Grid (Left Question Box + Right Progress Panel from Wireframe 2) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left: Question Box -->
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block bg-purple-100 border border-purple-400 text-purple-900 font-anton px-4 py-1 rounded-lg text-lg mb-4" id="quiz-question-counter">
+                                QUESTION 1 / 10
+                            </div>
+
+                            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 min-h-[150px] flex items-center justify-center text-center">
+                                <p id="quiz-question-text" class="text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed">
+                                    Loading question...
+                                </p>
+                            </div>
+
+                            <!-- Instant Explanation Box -->
+                            <div id="quiz-feedback-box" class="hidden mt-4 p-4 rounded-xl border-2 text-sm sm:text-base">
+                                <p id="quiz-feedback-title" class="font-bold text-base mb-1"></p>
+                                <p id="quiz-feedback-desc" class="text-slate-700"></p>
+                            </div>
+                        </div>
+
+                        <!-- FACT / BLUFF Buttons -->
+                        <div id="quiz-action-buttons" class="grid grid-cols-2 gap-4 mt-6">
+                            <button onclick="submitQuizAnswer(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-anton text-2xl py-3.5 rounded-2xl shadow-md border-2 border-slate-900 transition transform active:scale-95">
+                                FACT
+                            </button>
+                            <button onclick="submitQuizAnswer(false)" class="bg-rose-500 hover:bg-rose-600 text-white font-anton text-2xl py-3.5 rounded-2xl shadow-md border-2 border-slate-900 transition transform active:scale-95">
+                                BLUFF
+                            </button>
+                        </div>
+
+                        <!-- Next Question / Restart Button -->
+                        <div id="quiz-next-container" class="hidden mt-6">
+                            <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="w-full bg-[#0b1437] hover:bg-slate-800 text-white font-anton text-xl py-3.5 rounded-2xl shadow-md transition">
+                                NEXT QUESTION →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Your Progress & Awareness Content (Wireframe 2) -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-anton text-2xl text-center text-slate-900 mb-3">YOUR PROGRESS</h3>
+                            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl p-5 text-center shadow-inner mb-5">
+                                <div id="quiz-score-display" class="font-anton text-4xl">0 / 10</div>
+                                <div class="text-xs uppercase tracking-widest mt-1 opacity-90">Current Score</div>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="w-full bg-slate-200 rounded-full h-3 mb-6 overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 10%;"></div>
+                            </div>
+
+                            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
+                                <h4 class="font-anton text-lg text-amber-900 mb-1">DID YOU KNOW?</h4>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    Deadnaming, intentional misgendering, outing someone without consent, and identity-based hate speech are recognized forms of online harassment and cyberbullying.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button onclick="navigateTo('home')" class="mt-6 w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-xl border border-slate-300 text-sm transition">
+                            ← Back to Home
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PAGE 3: HOW TO REPORT CYBERBULLYING (Wireframe 3)
+        ****************************************************************** -->
+        <section id="page-how-to-report" class="page-section flex-1 rainbow-pastel-bg py-8 px-4 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl p-5 shadow-md text-center mb-6 border-2 border-slate-900">
+                    <h2 class="font-anton text-3xl sm:text-4xl text-[#0b1437]">HOW TO REPORT CYBERBULLYING</h2>
+                    <p class="text-sm text-slate-600 mt-1">Step-by-step reporting guides across major social media platforms & Philippine reporting channels.</p>
+                </div>
+
+                <!-- 2x2 Grid of Platform Guides (Matches Wireframe 3) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    
+                    <!-- Box 1: Facebook & Messenger -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <div class="inline-block bg-blue-600 text-white font-anton text-xl px-4 py-1 rounded-lg mb-3">
+                            1. FACEBOOK & MESSENGER
+                        </div>
+                        <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-slate-700">
+                            <li>Take a <strong>screenshot</strong> of the hurtful post, comment, or message (include the profile URL and date/time).</li>
+                            <li>Click the <strong>three dots (•••)</strong> next to the post, comment, or user profile.</li>
+                            <li>Select <strong>"Report post"</strong> or <strong>"Find support or report"</strong>.</li>
+                            <li>Choose <strong>"Harassment"</strong> or <strong>"Hate Speech"</strong> and submit.</li>
+                            <li>Tap <strong>"Block"</strong> immediately to prevent further contact.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Box 2: TikTok -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <div class="inline-block bg-slate-900 text-white font-anton text-xl px-4 py-1 rounded-lg mb-3">
+                            2. TIKTOK
+                        </div>
+                        <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-slate-700">
+                            <li>Press and hold on the abusive video, comment, or direct message.</li>
+                            <li>Tap the <strong>Report (Flag icon)</strong> from the menu.</li>
+                            <li>Select <strong>"Harassment and bullying"</strong> or <strong>"Hate speech and hateful behaviors"</strong>.</li>
+                            <li>Enable <strong>Comment Filters</strong> in Settings & Privacy to auto-hide offensive keywords.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Box 3: Instagram & X (Twitter) -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <div class="inline-block bg-pink-600 text-white font-anton text-xl px-4 py-1 rounded-lg mb-3">
+                            3. INSTAGRAM & X (TWITTER)
+                        </div>
+                        <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-slate-700">
+                            <li>Tap the <strong>three dots (•••)</strong> at the top right of the post or profile.</li>
+                            <li>Tap <strong>"Report"</strong> → <strong>"It's inappropriate"</strong>.</li>
+                            <li>Select <strong>"Bullying or harassment"</strong> or <strong>"Hate speech or symbols"</strong>.</li>
+                            <li>Use the <strong>Restrict</strong> or <strong>Mute</strong> tools to protect your mental peace without alerting the bully.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Box 4: Documenting Evidence Safely -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <div class="inline-block bg-purple-700 text-white font-anton text-xl px-4 py-1 rounded-lg mb-3">
+                            4. PRESERVING DIGITAL EVIDENCE
+                        </div>
+                        <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-700">
+                            <li><strong>Do not retaliate:</strong> Responding can escalate harassment or be used against you.</li>
+                            <li><strong>Save full-screen captures:</strong> Ensure timestamps, usernames, and URLs are visible.</li>
+                            <li><strong>Know your rights:</strong> Under Philippine law (RA 10175 Cybercrime Prevention Act & RA 11313 Safe Spaces Act), online gender-based harassment is punishable.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Full-Width HOTLINE Banner (Matches Wireframe 3) -->
+                <div class="bg-[#0b1437] text-white rounded-3xl p-6 shadow-lg border-2 border-slate-900 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-rose-500 text-white font-anton px-3 py-1 rounded-md text-sm tracking-wider">EMERGENCY & CYBERCRIME HOTLINES (PHILIPPINES)</span>
+                        <h3 class="font-anton text-2xl sm:text-3xl mt-2">PNP ANTI-CYBERCRIME GROUP (ACG) & NBI CYBERCRIME DIVISION</h3>
+                        <p class="text-sm text-slate-300 mt-1">PNP-ACG Hotline: <strong>(02) 8414-1560</strong> | NBI Cybercrime: <strong>(02) 8523-8231</strong> | Batangas Provincial Police / Women & Children Protection Desk</p>
+                    </div>
+                    <button onclick="navigateTo('get-help')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-anton text-lg px-6 py-3 rounded-2xl whitespace-nowrap transition">
+                        VIEW SUPPORT CENTERS →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PAGE 4: GET HELP & SUPPORT RESOURCES (Wireframe 4)
+        ****************************************************************** -->
+        <section id="page-get-help" class="page-section flex-1 rainbow-pastel-bg py-8 px-4 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl p-5 shadow-md text-center mb-6 border-2 border-slate-900">
+                    <h2 class="font-anton text-3xl sm:text-4xl text-[#0b1437]">GET HELP & SUPPORT RESOURCES</h2>
+                    <p class="text-sm text-slate-600 mt-1">You are never alone. Connect with local Batangas LGBTQIA+ communities, mental health lines, and digital safety guides.</p>
+                </div>
+
+                <!-- 3-Column Resource Layout (Matches Wireframe 4) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Column 1: Local Community Support (Batangas City) -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-purple-100 border-2 border-purple-700 text-purple-900 font-anton text-xl px-4 py-2 rounded-xl text-center mb-4">
+                                LOCAL LGBTQIA+ COMMUNITY
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-900 mb-2">ESPASYO Community Center by Wagayway Equality</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                                Based in Batangas City, ESPASYO provides a welcoming, rights-based safe space promoting gender equality, HIV/health education, peer counseling, and community support for LGBTQIA+ youth and adults.
+                            </p>
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-1.5">
+                                <p><strong>Location:</strong> Batangas City, Batangas</p>
+                                <p><strong>Services:</strong> Peer Support, Gender Rights Advocacy, Mental Health Referrals</p>
+                                <p><strong>Facebook:</strong> @WagaywayEquality</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+                            <span class="text-xs font-semibold text-purple-700">Safe • Confidential • Inclusive</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Mental Health & Crisis Helplines -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-emerald-100 border-2 border-emerald-700 text-emerald-900 font-anton text-xl px-4 py-2 rounded-xl text-center mb-4">
+                                MENTAL HEALTH HOTLINES
+                            </div>
+                            <div class="space-y-4 text-sm text-slate-700">
+                                <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200">
+                                    <h4 class="font-bold text-slate-900">NCMH Crisis Hotline (24/7 Free)</h4>
+                                    <p class="text-xs mt-0.5">National Center for Mental Health</p>
+                                    <p class="font-bold text-emerald-800 mt-1">1553 (Luzon Toll-Free) | 0917-899-8727</p>
+                                </div>
+                                <div class="p-3 bg-blue-50/70 rounded-xl border border-blue-200">
+                                    <h4 class="font-bold text-slate-900">Hopeline Philippines</h4>
+                                    <p class="text-xs mt-0.5">24/7 Emotional & Crisis Support</p>
+                                    <p class="font-bold text-blue-800 mt-1">(02) 8804-4673 | 0917-558-4673</p>
+                                </div>
+                                <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200">
+                                    <h4 class="font-bold text-slate-900">In Touch Community Services</h4>
+                                    <p class="text-xs mt-0.5">Free & Confidential Counseling</p>
+                                    <p class="font-bold text-amber-800 mt-1">(02) 8893-7603 | 0917-800-1123</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+                            <span class="text-xs font-semibold text-emerald-700">Free 24/7 Confidential Support</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Online Safety & Preventive Tips -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-blue-100 border-2 border-blue-700 text-blue-900 font-anton text-xl px-4 py-2 rounded-xl text-center mb-4">
+                                ONLINE SAFETY CHECKLIST
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+                                    <span><strong>Lock Your Profile:</strong> Set personal photos and friend lists to "Friends Only" during harassment waves.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+                                    <span><strong>Enable Two-Factor Authentication (2FA):</strong> Prevent unauthorized account takeovers or doxxing.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+                                    <span><strong>Separate Handles:</strong> Avoid using the same username across public forums and private personal accounts.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="bg-blue-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
+                                    <span><strong>Take a Digital Break:</strong> Log out, mute notifications, and lean on trusted allies.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button onclick="navigateTo('safe-space')" class="mt-5 w-full bg-[#0b1437] hover:bg-slate-800 text-white font-anton text-base py-2.5 rounded-xl transition">
+                            VISIT SAFE SPACE WALL →
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PAGE 5: WEBSITE FEEDBACK (Wireframe 5)
+        ****************************************************************** -->
+        <section id="page-feedback" class="page-section flex-1 rainbow-pastel-bg py-8 px-4 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl p-5 shadow-md text-center mb-6 border-2 border-slate-900">
+                    <h2 class="font-anton text-3xl sm:text-4xl text-[#0b1437]">WEBSITE FEEDBACK & SUGGESTIONS</h2>
+                    <p class="text-sm text-slate-600 mt-1">Help us improve Pride Beyond The Screen for the Batangas LGBTQIA+ community.</p>
+                </div>
+
+                <!-- 2x2 Grid matching Wireframe 5 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Top-Left: Feedback Form -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <h3 class="font-anton text-2xl text-slate-900 mb-4 border-b-2 border-slate-200 pb-2">FEEDBACK FORM</h3>
+                        <form onsubmit="handleFeedbackSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name (Optional)</label>
+                                <input type="text" id="fb-name" placeholder="Enter your name or leave blank for anonymous" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-purple-600 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Email Address (Optional)</label>
+                                <input type="email" id="fb-email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-purple-600 focus:outline-none text-sm">
+                            </div>
+                            <button type="submit" class="w-full bg-[#0b1437] hover:bg-slate-800 text-white font-anton text-lg py-2.5 rounded-xl transition">
+                                SUBMIT DETAILS
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Top-Right: Website Rating (5 Rating Boxes from Wireframe 5) -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-anton text-2xl text-slate-900 mb-2 border-b-2 border-slate-200 pb-2">WEBSITE RATING</h3>
+                            <p class="text-sm text-slate-600 mb-4">How helpful and user-friendly did you find this platform?</p>
+                            
+                            <div class="grid grid-cols-5 gap-2 sm:gap-3" id="rating-boxes">
+                                <button type="button" onclick="selectRating(1)" class="rating-btn border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center justify-center hover:bg-rose-100 transition">
+                                    <span class="text-2xl">😞</span>
+                                    <span class="font-anton text-sm mt-1">1</span>
+                                </button>
+                                <button type="button" onclick="selectRating(2)" class="rating-btn border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center justify-center hover:bg-orange-100 transition">
+                                    <span class="text-2xl">😐</span>
+                                    <span class="font-anton text-sm mt-1">2</span>
+                                </button>
+                                <button type="button" onclick="selectRating(3)" class="rating-btn border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center justify-center hover:bg-amber-100 transition">
+                                    <span class="text-2xl">🙂</span>
+                                    <span class="font-anton text-sm mt-1">3</span>
+                                </button>
+                                <button type="button" onclick="selectRating(4)" class="rating-btn border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center justify-center hover:bg-emerald-100 transition">
+                                    <span class="text-2xl">😊</span>
+                                    <span class="font-anton text-sm mt-1">4</span>
+                                </button>
+                                <button type="button" onclick="selectRating(5)" class="rating-btn border-2 border-slate-900 rounded-2xl p-3 flex flex-col items-center justify-center hover:bg-purple-100 transition">
+                                    <span class="text-2xl">🏳️‍🌈</span>
+                                    <span class="font-anton text-sm mt-1">5</span>
+                                </button>
+                            </div>
+                        </div>
+                        <p id="rating-status" class="text-center text-sm font-semibold text-purple-700 mt-4">Click a rating box above to rate!</p>
+                    </div>
+
+                    <!-- Bottom-Left: Suggestion Box -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <h3 class="font-anton text-2xl text-slate-900 mb-3 border-b-2 border-slate-200 pb-2">SUGGESTION</h3>
+                        <textarea id="fb-suggestion" rows="3" placeholder="Write your suggestions for new features, guides, or improvements here..." class="w-full p-3.5 rounded-xl border-2 border-slate-300 focus:border-purple-600 focus:outline-none text-sm mb-3"></textarea>
+                        <button onclick="submitSuggestion()" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-anton text-lg py-2.5 rounded-xl transition">
+                            SUBMIT SUGGESTION
+                        </button>
+                    </div>
+
+                    <!-- Bottom-Right: Community Message Wall -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <h3 class="font-anton text-2xl text-slate-900 mb-3 border-b-2 border-slate-200 pb-2">COMMUNITY MESSAGE WALL</h3>
+                        <div class="flex items-start gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 text-white flex items-center justify-center text-2xl flex-shrink-0 shadow">
+                                💌
+                            </div>
+                            <textarea id="fb-community-msg" rows="2" placeholder="Leave an encouraging message for the developers or community..." class="w-full p-3 rounded-xl border-2 border-slate-300 focus:border-purple-600 focus:outline-none text-sm"></textarea>
+                        </div>
+                        <button onclick="postFeedbackWallMessage()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-anton text-lg py-2.5 rounded-xl transition">
+                            POST MESSAGE
+                        </button>
+                        <div id="fb-wall-list" class="mt-3 space-y-2 max-h-28 overflow-y-auto text-xs text-slate-700">
+                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                                <strong>Community Visitor:</strong> Love the rainbow design and easy-to-follow reporting steps! 🏳️‍🌈
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PAGE 6: SAFE SPACE WALL (Wireframe 6)
+        ****************************************************************** -->
+        <section id="page-safe-space" class="page-section flex-1 rainbow-pastel-bg py-8 px-4 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl p-5 shadow-md text-center mb-6 border-2 border-slate-900">
+                    <h2 class="font-anton text-3xl sm:text-4xl text-[#0b1437]">SAFE SPACE WALL</h2>
+                    <p class="text-sm text-slate-600 mt-1">A judgment-free community wall to share your thoughts, feelings, and experiences anonymously.</p>
+                </div>
+
+                <!-- Top Row: Share Your Thoughts + Our Community Post (Matches Wireframe 6) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    
+                    <!-- Left: Share Your Thoughts -->
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-anton text-2xl text-slate-900 mb-3">SHARE YOUR THOUGHTS</h3>
+                            <textarea id="safe-post-input" rows="5" placeholder="Write your experience, feelings, or words of encouragement here... Your identity stays 100% anonymous." class="w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-purple-600 focus:outline-none text-sm resize-none"></textarea>
+                        </div>
+                        <button onclick="addSafeSpacePost()" class="mt-4 w-full bg-[#0b1437] hover:bg-slate-800 text-white font-anton text-lg py-3 rounded-2xl shadow transition">
+                            POST ANONYMOUSLY
+                        </button>
+                    </div>
+
+                    <!-- Right: Our Community Post Feed -->
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-md border-2 border-slate-900">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-anton text-2xl text-slate-900">OUR COMMUNITY POST</h3>
+                            <span class="bg-purple-100 text-purple-900 font-anton text-xs px-3 py-1 rounded-full border border-purple-300">MOST RECENT</span>
+                        </div>
+
+                        <div id="safe-space-feed" class="space-y-3 max-h-[320px] overflow-y-auto pr-1">
+                            <!-- Posts populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Row: Daily Affirmation | Rainbow Stories | Mood Tracker (Matches Wireframe 6) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Daily Affirmation -->
+                    <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-900">
+                        <span class="inline-block bg-amber-300 text-slate-900 font-anton text-sm px-3 py-1 rounded-lg mb-2">DAILY AFFIRMATION</span>
+                        <p id="daily-affirmation-text" class="text-sm sm:text-base font-medium text-slate-800 italic leading-relaxed">
+                            "Your identity is valid, your voice matters, and you deserve to exist safely both online and offline."
+                        </p>
+                    </div>
+
+                    <!-- Rainbow Stories -->
+                    <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-900 flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-400 via-amber-300 to-indigo-500 flex items-center justify-center text-3xl flex-shrink-0 shadow">
+                            📖
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-700">RAINBOW STORIES</span>
+                            <h4 class="font-anton text-lg text-slate-900 leading-tight mt-0.5">Finding Strength in Community</h4>
+                            <button onclick="openStoryModal()" class="mt-2 bg-slate-900 text-white text-xs font-anton px-3.5 py-1.5 rounded-lg hover:bg-purple-700 transition">
+                                READ MORE
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mood Tracker -->
+                    <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-900">
+                        <span class="inline-block bg-emerald-200 text-emerald-950 font-anton text-sm px-3 py-1 rounded-lg mb-3">MOOD TRACKER</span>
+                        <div class="grid grid-cols-5 gap-1.5 text-center">
+                            <button onclick="selectMood('Happy')" class="p-2 rounded-xl border border-slate-300 hover:bg-amber-100 transition flex flex-col items-center">
+                                <span class="text-xl">😊</span>
+                                <span class="text-[9px] font-bold mt-1">HAPPY</span>
+                            </button>
+                            <button onclick="selectMood('Sad')" class="p-2 rounded-xl border border-slate-300 hover:bg-blue-100 transition flex flex-col items-center">
+                                <span class="text-xl">😢</span>
+                                <span class="text-[9px] font-bold mt-1">SAD</span>
+                            </button>
+                            <button onclick="selectMood('Anxious')" class="p-2 rounded-xl border border-slate-300 hover:bg-purple-100 transition flex flex-col items-center">
+                                <span class="text-xl">😰</span>
+                                <span class="text-[9px] font-bold mt-1">ANXIOUS</span>
+                            </button>
+                            <button onclick="selectMood('Confused')" class="p-2 rounded-xl border border-slate-300 hover:bg-slate-200 transition flex flex-col items-center">
+                                <span class="text-xl">😕</span>
+                                <span class="text-[9px] font-bold mt-1">CONFUSED</span>
+                            </button>
+                            <button onclick="selectMood('Hopeful')" class="p-2 rounded-xl border border-slate-300 hover:bg-emerald-100 transition flex flex-col items-center">
+                                <span class="text-xl">🌈</span>
+                                <span class="text-[9px] font-bold mt-1">HOPEFUL</span>
+                            </button>
+                        </div>
+                        <p id="mood-response" class="text-[11px] text-slate-600 mt-2 text-center">How are you feeling today? Tap a mood.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PAGE 7: PRIDE FLAGS INTERACTIVE GALLERY (Wireframe 7)
+        ****************************************************************** -->
+        <section id="page-pride-flags" class="page-section flex-1 rainbow-pastel-bg py-8 px-4 sm:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-2xl p-5 shadow-md text-center mb-6 border-2 border-slate-900">
+                    <h2 class="font-anton text-3xl sm:text-4xl text-[#0b1437]">PRIDE FLAGS & IDENTITIES</h2>
+                    <p class="text-sm text-slate-600 mt-1">Click <strong>"VIEW DETAILS"</strong> on any flag to learn about its colors, history, and the identity it represents.</p>
+                </div>
+
+                <!-- 3x3 Grid of Interactive Pride Flags (Matches Wireframe 7) -->
+                <div id="flags-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated cleanly via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER (Matches All Wireframes + Group 5 Credits)
+    ====================================================================== -->
+    <footer class="bg-[#0b1437] text-white py-5 px-4 sm:px-8 mt-auto border-t-4 border-purple-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs sm:text-sm">
+            <div>
+                <span class="font-anton tracking-wider text-base text-amber-300">PRIDE BEYOND THE SCREEN</span>
+                <p class="text-slate-300 text-xs mt-0.5">Cyberbullying Awareness for the LGBTQIA+ Community • Batangas State University - JPLPC Malvar (BSIT-1102 Group 5)</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 text-xs text-slate-300">
+                <button onclick="navigateTo('home')" class="hover:text-white">Home</button>
+                <button onclick="navigateTo('quiz')" class="hover:text-white">Fact or Bluff</button>
+                <button onclick="navigateTo('pride-flags')" class="hover:text-white">Pride Flags</button>
+                <button onclick="navigateTo('safe-space')" class="hover:text-white">Safe Space</button>
+                <button onclick="navigateTo('how-to-report')" class="hover:text-white">Report</button>
+                <button onclick="navigateTo('get-help')" class="hover:text-white">Get Help</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         PRIDE FLAG DETAILS MODAL (Opens when clicking "VIEW DETAILS")
+    ====================================================================== -->
+    <div id="flag-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-4 border-slate-900 shadow-2xl relative animate-[fadeIn_0.25s_ease-out]">
+            <button onclick="closeFlagModal()" aria-label="Close modal" class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-white hover:bg-rose-500 hover:text-white border-2 border-slate-900 shadow-lg font-bold text-slate-900 flex items-center justify-center transition">
+                ✕
+            </button>
+            <div id="modal-flag-visual" class="relative z-10 w-full h-36 rounded-2xl border-2 border-slate-900 overflow-hidden shadow-md mb-5"></div>
+            <h3 id="modal-flag-name" class="font-anton text-3xl text-[#0b1437] mb-2"></h3>
+            <p id="modal-flag-desc" class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4"></p>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                <h4 class="font-anton text-sm tracking-wider text-purple-800 mb-2">COLOR MEANINGS:</h4>
+                <ul id="modal-flag-colors" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         RAINBOW STORIES CENTER MODAL (Opens when clicking "READ MORE")
+    ====================================================================== -->
+    <div id="story-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-4 border-slate-900 shadow-2xl relative animate-[fadeIn_0.25s_ease-out]">
+            <button onclick="closeStoryModal()" aria-label="Close story modal" class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-white hover:bg-rose-500 hover:text-white border-2 border-slate-900 shadow-lg font-bold text-slate-900 flex items-center justify-center transition">
+                ✕
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-400 via-amber-300 to-indigo-500 flex items-center justify-center text-2xl shadow">
+                    📖
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-700">RAINBOW STORIES</span>
+                    <h3 class="font-anton text-2xl sm:text-3xl text-[#0b1437] leading-tight">Finding Strength in Community</h3>
+                </div>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <p>
+                    For many LGBTQIA+ youth in Batangas, social media can feel overwhelming when anonymous accounts leave hurtful comments or disrespect chosen names and pronouns.
+                </p>
+                <p>
+                    Through peer support groups at <strong>ESPASYO Community Center by Wagayway Equality</strong>, local youth shared how reporting abusive accounts, leaning on trusted allies, and speaking openly in judgment-free spaces helped them heal and reclaim their confidence online.
+                </p>
+                <p class="font-semibold text-purple-800">
+                    "You don't have to face online hate alone—our community stands beside you." 🏳️‍🌈
+                </p>
+            </div>
+            <button onclick="closeStoryModal()" class="mt-5 w-full bg-[#0b1437] hover:bg-slate-800 text-white font-anton text-lg py-2.5 rounded-xl transition">
+                CLOSE STORY
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CUSTOM TOAST NOTIFICATION (Replaces alert() cleanly)
+    ====================================================================== -->
+    <div id="toast-box" class="fixed bottom-6 right-6 bg-[#0b1437] text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-amber-400 text-sm font-medium z-50 hidden max-w-sm">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: NAVIGATION, QUIZ, PRIDE FLAGS, SAFE SPACE WALL & FEEDBACK
+    ====================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. PAGE NAVIGATION CONTROLLER
+        -------------------------------------------------------------------- */
+        function navigateTo(pageId) {
+            // Hide all page sections
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Show target page section
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update active styling on top navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-link-active');
+            });
+            const activeBtn = document.getElementById('nav-' + pageId);
+            if (activeBtn) {
+                activeBtn.classList.add('nav-link-active');
+            }
+
+            // Scroll cleanly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+           2. CUSTOM TOAST MESSAGE & STORY MODAL
+        -------------------------------------------------------------------- */
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        }
+
+        function openStoryModal() {
+            const modal = document.getElementById('story-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStoryModal() {
+            const modal = document.getElementById('story-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* -------------------------------------------------------------------
+           3. FACT OR BLUFF QUIZ DATA & LOGIC (10 Questions - Wireframe 2)
+        -------------------------------------------------------------------- */
+        const quizQuestions = [
+            {
+                q: "Intentionally using a transgender person's deadname or wrong pronouns online to humiliate them is a form of cyberbullying.",
+                isFact: true,
+                explanation: "FACT! Deadnaming and intentional misgendering are targeted forms of identity-based harassment that harm mental well-being."
+            },
+            {
+                q: "If cyberbullying happens in a private group chat or direct message, it does not count as real bullying.",
+                isFact: false,
+                explanation: "BLUFF! Cyberbullying can happen anywhere online—including private DMs, group chats, gaming lobbies, and comment sections."
+            },
+            {
+                q: "Outing someone's sexual orientation or gender identity online without their permission can put their safety at risk.",
+                isFact: true,
+                explanation: "FACT! Sharing someone's LGBTQIA+ identity without consent violates their privacy and can expose them to discrimination or harm."
+            },
+            {
+                q: "The best way to stop an online troll is to argue back aggressively in the comments.",
+                isFact: false,
+                explanation: "BLUFF! Arguing often fuels trolls. Instead, take screenshots for evidence, report the account, and block or restrict them."
+            },
+            {
+                q: "Under Philippine laws like the Safe Spaces Act (RA 11313), online gender-based sexual harassment is punishable.",
+                isFact: true,
+                explanation: "FACT! Republic Act No. 11313 penalizes online gender-based harassment, including transphobic, homophobic, and sexist slurs."
+            },
+            {
+                q: "Deleting abusive messages before taking screenshots makes it easier for authorities or platforms to investigate.",
+                isFact: false,
+                explanation: "BLUFF! Always capture full screenshots showing the username, timestamp, and URL before blocking or deleting."
+            },
+            {
+                q: "Repeated exposure to online hate speech can lead to anxiety, stress, and isolation among LGBTQIA+ youth.",
+                isFact: true,
+                explanation: "FACT! Digital harassment has real emotional and psychological impacts, which is why safe spaces and support hotlines are vital."
+            },
+            {
+                q: "Bystanders who witness cyberbullying online cannot do anything to help the target.",
+                isFact: false,
+                explanation: "BLUFF! Allies can report the hateful content, reach out privately to support the target, and refuse to share offensive memes."
+            },
+            {
+                q: "ESPASYO Community Center by Wagayway Equality offers a safe, supportive community for LGBTQIA+ individuals in Batangas City.",
+                isFact: true,
+                explanation: "FACT! Local community centers like ESPASYO promote gender equality, mental health awareness, and rights-based support."
+            },
+            {
+                q: "Only celebrities or public figures experience cyberbullying on social media.",
+                isFact: false,
+                explanation: "BLUFF! Everyday students, teenagers, and young adults frequently experience cyberbullying, making digital awareness essential for everyone."
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            const item = quizQuestions[currentQuizIdx];
+            document.getElementById('quiz-question-counter').textContent = `QUESTION ${currentQuizIdx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-question-text').textContent = item.q;
+            document.getElementById('quiz-score-display').textContent = `${quizScore} / ${quizQuestions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizQuestions.length) * 100}%`;
+
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            document.getElementById('quiz-action-buttons').classList.remove('hidden');
+            document.getElementById('quiz-next-container').classList.add('hidden');
+            quizAnswered = false;
+        }
+
+        function submitQuizAnswer(userChoseFact) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const item = quizQuestions[currentQuizIdx];
+            const isCorrect = (userChoseFact === item.isFact);
+            if (isCorrect) quizScore++;
+
+            document.getElementById('quiz-score-display').textContent = `${quizScore} / ${quizQuestions.length}`;
+
+            const fbBox = document.getElementById('quiz-feedback-box');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbDesc = document.getElementById('quiz-feedback-desc');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500');
+            if (isCorrect) {
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-500');
+                fbTitle.textContent = "✅ Correct!";
+                fbTitle.className = "font-bold text-base mb-1 text-emerald-800";
+            } else {
+                fbBox.classList.add('bg-rose-50', 'border-rose-500');
+                fbTitle.textContent = "❌ Not Quite!";
+                fbTitle.className = "font-bold text-base mb-1 text-rose-800";
+            }
+            fbDesc.textContent = item.explanation;
+
+            document.getElementById('quiz-action-buttons').classList.add('hidden');
+            document.getElementById('quiz-next-container').classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = (currentQuizIdx === quizQuestions.length - 1) ? "FINISH & RESTART QUIZ ↻" : "NEXT QUESTION →";
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                showToast(`Quiz Complete! You scored ${quizScore} out of ${quizQuestions.length}!`);
+                currentQuizIdx = 0;
+                quizScore = 0;
+                renderQuizQuestion();
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           4. PRIDE FLAGS GALLERY DATA & MODAL (9 Flags - Wireframe 7)
+        -------------------------------------------------------------------- */
+        const prideFlagsData = [
+            {
+                name: "Rainbow Pride Flag",
+                stripes: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"],
+                desc: "Created by Gilbert Baker in 1978, the six-color Rainbow Flag is the universal symbol of LGBTQIA+ pride, diversity, and unity.",
+                colors: ["Red: Life", "Orange: Healing", "Yellow: Sunlight", "Green: Nature", "Blue: Harmony", "Violet: Spirit"]
+            },
+            {
+                name: "Progress Pride Flag",
+                stripes: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#24408e", "#732982"],
+                isProgress: true,
+                desc: "Designed by Daniel Quasar in 2018, adding chevron stripes to center marginalized LGBTQIA+ people of color and the transgender community.",
+                colors: ["White, Pink & Light Blue: Transgender pride", "Brown & Black: Marginalized POC communities", "Rainbow Stripes: LGBTQIA+ unity"]
+            },
+            {
+                name: "Transgender Pride Flag",
+                stripes: ["#5bcefa", "#f5a9b8", "#ffffff", "#f5a9b8", "#5bcefa"],
+                desc: "Created by Monica Helms in 1999 to represent the transgender community, including trans men, trans women, and gender-diverse people.",
+                colors: ["Light Blue: Traditional color for baby boys", "Pink: Traditional color for baby girls", "White: Those transitioning, intersex, or non-binary"]
+            },
+            {
+                name: "Bisexual Pride Flag",
+                stripes: ["#d60270", "#d60270", "#9b4f96", "#0038a8", "#0038a8"],
+                desc: "Designed by Michael Page in 1998 to increase visibility for people attracted to more than one gender.",
+                colors: ["Magenta/Pink: Attraction to same gender", "Royal Blue: Attraction to different genders", "Lavender/Purple: Attraction across the spectrum"]
+            },
+            {
+                name: "Lesbian Pride Flag",
+                stripes: ["#d52d00", "#ef7627", "#ff9a56", "#ffffff", "#d162a4", "#b55690", "#a30262"],
+                desc: "Represents women and non-binary people who love women, celebrating gender non-conformity, community, and love.",
+                colors: ["Dark Orange: Gender non-conformity", "Light Orange: Community", "White: Unique relationships to womanhood", "Pinks: Serenity, peace & femininity"]
+            },
+            {
+                name: "Non-Binary Pride Flag",
+                stripes: ["#fcf434", "#ffffff", "#9c59d1", "#2c2c2c"],
+                desc: "Created by Kye Rowan in 2014 for individuals whose gender identity does not fit strictly within male or female binaries.",
+                colors: ["Yellow: Gender outside the binary", "White: Many or all genders", "Purple: Mix of male and female", "Black: Agender / absence of gender"]
+            },
+            {
+                name: "Pansexual Pride Flag",
+                stripes: ["#ff218c", "#ffd800", "#21b1ff"],
+                desc: "Represents attraction to people regardless of their biological sex or gender identity.",
+                colors: ["Magenta/Pink: Attraction to women", "Yellow: Attraction to non-binary & genderqueer people", "Cyan/Blue: Attraction to men"]
+            },
+            {
+                name: "Asexual Pride Flag",
+                stripes: ["#000000", "#a3a3a3", "#ffffff", "#800080"],
+                desc: "Created in 2010 to represent individuals who experience little to no sexual attraction.",
+                colors: ["Black: Asexuality", "Grey: Grey-asexuality & demisexuality", "White: Non-asexual partners & allies", "Purple: Community"]
+            },
+            {
+                name: "Intersex Pride Flag",
+                stripes: ["#ffd800"],
+                isIntersex: true,
+                desc: "Designed by Morgan Carpenter in 2013 using yellow and purple—colors free from traditional gender stereotypes.",
+                colors: ["Yellow & Purple: Gender-neutral hues", "Unbroken Purple Circle: Wholeness, completeness, and bodily autonomy"]
+            }
+        ];
+
+        function buildFlagVisualHTML(flag) {
+            if (flag.isIntersex) {
+                return `<div class="w-full h-full bg-[#ffd800] flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full border-[5px] border-[#7902aa]"></div>
+                        </div>`;
+            }
+            const stripesHTML = flag.stripes.map(c => `<div style="background-color:${c}; flex:1;"></div>`).join('');
+            if (flag.isProgress) {
+                return `<div class="w-full h-full flex flex-col relative">
+                            ${stripesHTML}
+                            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-1/2 h-full">
+                                <polygon points="0,0 85,50 0,100" fill="#000000"/>
+                                <polygon points="0,8 72,50 0,92" fill="#784f17"/>
+                                <polygon points="0,16 59,50 0,84" fill="#5bcefa"/>
+                                <polygon points="0,24 46,50 0,76" fill="#f5a9b8"/>
+                                <polygon points="0,32 33,50 0,68" fill="#ffffff"/>
+                            </svg>
+                        </div>`;
+            }
+            return `<div class="w-full h-full flex flex-col">${stripesHTML}</div>`;
+        }
+
+        function renderPrideFlagsGrid() {
+            const grid = document.getElementById('flags-grid');
+            grid.innerHTML = prideFlagsData.map((flag, idx) => `
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-900 flex items-center gap-4 hover:shadow-lg transition">
+                    <div class="w-24 h-20 rounded-xl border-2 border-slate-900 overflow-hidden flex-shrink-0 shadow-sm">
+                        ${buildFlagVisualHTML(flag)}
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <h3 class="font-anton text-xl text-slate-900 leading-tight mb-2">${flag.name}</h3>
+                        <button onclick="openFlagModal(${idx})" class="bg-[#0b1437] hover:bg-purple-700 text-white font-anton text-sm px-4 py-2 rounded-xl tracking-wider transition w-full">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openFlagModal(index) {
+            const flag = prideFlagsData[index];
+            document.getElementById('modal-flag-visual').innerHTML = buildFlagVisualHTML(flag);
+            document.getElementById('modal-flag-name').textContent = flag.name;
+            document.getElementById('modal-flag-desc').textContent = flag.desc;
+            document.getElementById('modal-flag-colors').innerHTML = flag.colors.map(c => `<li>• <strong>${c.split(':')[0]}:</strong> ${c.split(':')[1] || ''}</li>`).join('');
+            
+            const modal = document.getElementById('flag-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFlagModal() {
+            const modal = document.getElementById('flag-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* -------------------------------------------------------------------
+           5. SAFE SPACE WALL INTERACTIVE POSTS & MOOD TRACKER (Wireframe 6)
+        -------------------------------------------------------------------- */
+        const safePosts = [
+            {
+                id: 1,
+                avatar: "🌈",
+                author: "Anonymous Ally • Batangas",
+                time: "Just now",
+                text: "To anyone getting hate comments online today: please remember you don't owe anyone an explanation for being yourself. You are loved!",
+                hearts: 14,
+                comments: ["Thank you for this! 💜"]
+            },
+            {
+                id: 2,
+                avatar: "🦋",
+                author: "Anonymous Youth",
+                time: "2 hours ago",
+                text: "I finally used the reporting steps here when someone kept harassing me in a group chat. Blocking and reporting gave me so much peace of mind.",
+                hearts: 21,
+                comments: ["So proud of you for protecting your peace!"]
+            },
+            {
+                id: 3,
+                avatar: "✨",
+                author: "Anonymous Student",
+                time: "5 hours ago",
+                text: "Grateful that safe spaces like ESPASYO and Pride Beyond The Screen exist for our community.",
+                hearts: 18,
+                comments: []
+            }
+        ];
+
+        function renderSafeSpaceFeed() {
+            const feed = document.getElementById('safe-space-feed');
+            feed.innerHTML = safePosts.map(post => `
+                <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center text-xl flex-shrink-0">
+                            ${post.avatar}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-xs text-slate-900">${post.author}</span>
+                                <span class="text-[10px] text-slate-500">• ${post.time}</span>
+                            </div>
+                            <p class="text-sm text-slate-800 mt-1 leading-relaxed">${post.text}</p>
+                            ${post.comments.length ? `<div class="mt-2 pl-3 border-l-2 border-purple-400 text-xs text-slate-600 italic">💬 ${post.comments[post.comments.length - 1]}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-1.5 flex-shrink-0">
+                        <button onclick="reactSafePost(${post.id})" class="bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-anton text-xs px-2.5 py-1.5 rounded-lg transition">
+                            ❤️ ${post.hearts}
+                        </button>
+                        <button onclick="commentSafePost(${post.id})" class="bg-blue-100 hover:bg-blue-200 text-blue-800 border border-blue-300 font-anton text-xs px-2.5 py-1.5 rounded-lg transition">
+                            💬 SUPPORT
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addSafeSpacePost() {
+            const input = document.getElementById('safe-post-input');
+            const text = input.value.trim();
+            if (!text) {
+                showToast("Please write a message before posting.");
+                return;
+            }
+            const avatars = ["🏳️‍🌈", "💖", "🌟", "🌻", "🕊️"];
+            safePosts.unshift({
+                id: Date.now(),
+                avatar: avatars[Math.floor(Math.random() * avatars.length)],
+                author: "Anonymous Community Member",
+                time: "Just now",
+                text: text,
+                hearts: 1,
+                comments: []
+            });
+            input.value = "";
+            renderSafeSpaceFeed();
+            showToast("Your message was posted anonymously to the Safe Space Wall!");
+        }
+
+        function reactSafePost(id) {
+            const post = safePosts.find(p => p.id === id);
+            if (post) {
+                post.hearts++;
+                renderSafeSpaceFeed();
+            }
+        }
+
+        function commentSafePost(id) {
+            const post = safePosts.find(p => p.id === id);
+            if (post) {
+                const supportiveReplies = [
+                    "Sending you love and solidarity! 🏳️‍🌈",
+                    "You are heard and valued here! 💜",
+                    "Stay strong—this community stands with you!"
+                ];
+                post.comments.push(supportiveReplies[Math.floor(Math.random() * supportiveReplies.length)]);
+                renderSafeSpaceFeed();
+                showToast("Supportive reaction added!");
+            }
+        }
+
+        function selectMood(mood) {
+            const messages = {
+                Happy: "We're glad you're feeling happy today! Share your positive energy on the wall. ☀️",
+                Sad: "It's okay to feel sad. Remember you don't have to carry it alone—check out Get Help anytime. 💙",
+                Anxious: "Take a deep breath. Mute toxic feeds and lean on people who respect you. 💜",
+                Confused: "Take things one step at a time. Explore our resources or talk with a trusted ally. 🌱",
+                Hopeful: "Hope is powerful! Together we can build a kinder digital world. 🏳️‍🌈"
+            };
+            document.getElementById('mood-response').textContent = messages[mood];
+        }
+
+        /* -------------------------------------------------------------------
+           6. WEBSITE FEEDBACK INTERACTIONS (Wireframe 5)
+        -------------------------------------------------------------------- */
+        function handleFeedbackSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name').value.trim() || "Anonymous";
+            document.getElementById('fb-name').value = "";
+            document.getElementById('fb-email').value = "";
+            showToast(`Thank you, ${name}! Your feedback details have been recorded.`);
+        }
+
+        function selectRating(stars) {
+            document.querySelectorAll('.rating-btn').forEach((btn, idx) => {
+                if (idx + 1 === stars) {
+                    btn.classList.add('bg-amber-200', 'scale-105');
+                } else {
+                    btn.classList.remove('bg-amber-200', 'scale-105');
+                }
+            });
+            document.getElementById('rating-status').textContent = `You rated Pride Beyond The Screen: ${stars} / 5 ⭐`;
+            showToast(`Thank you for rating us ${stars} out of 5!`);
+        }
+
+        function submitSuggestion() {
+            const box = document.getElementById('fb-suggestion');
+            if (!box.value.trim()) {
+                showToast("Please type a suggestion first.");
+                return;
+            }
+            box.value = "";
+            showToast("Thank you! Your suggestion has been sent to Group 5.");
+        }
+
+        function postFeedbackWallMessage() {
+            const input = document.getElementById('fb-community-msg');
+            const text = input.value.trim();
+            if (!text) {
+                showToast("Please write a message first.");
+                return;
+            }
+            const list = document.getElementById('fb-wall-list');
+            const div = document.createElement('div');
+            div.className = "bg-purple-50 p-2.5 rounded-lg border border-purple-200";
+            div.innerHTML = `<strong>Visitor:</strong> ${text}`;
+            list.prepend(div);
+            input.value = "";
+            showToast("Message added to the Community Message Wall!");
+        }
+
+        /* -------------------------------------------------------------------
+           7. INITIALIZE ALL INTERACTIVE SECTIONS ON LOAD
+        -------------------------------------------------------------------- */
+        window.onload = function() {
+            renderQuizQuestion();
+            renderPrideFlagsGrid();
+            renderSafeSpaceFeed();
+        };
+    </script>
+</body>
+</html>
